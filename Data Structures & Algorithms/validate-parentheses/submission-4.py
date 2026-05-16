@@ -1,0 +1,22 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        d = {"]":"[", "}":"{", ")":"("}
+        stack=[]
+
+
+        for i in s:
+            if i=="[" or i=="{" or i=="(":
+                stack.append(i)
+            if i=="]" or i=="}" or i==")":
+                if len(stack)==0:
+                    return False
+                if stack[-1]==d[i]:
+                    stack.pop(-1)
+                else:
+                    return False
+        if len(stack)==0:
+            return True
+        else:
+            return False
+
+        
